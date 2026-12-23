@@ -1,0 +1,45 @@
+{
+  "name": "qore",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "e2e"
+    ],
+    "catalog": {
+      "@electric-sql/pglite": "^0.6.4",
+      "@types/bun": "^1.4.5",
+      "@types/react": "^19.3.4",
+      "@types/react-dom": "^19.3.0",
+      "@vitejs/plugin-react": "^6.4.0",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "typescript": "^7.1.2",
+      "vite": "^8.4.5",
+      "wouter": "^3.13.0"
+    }
+  },
+  "scripts": {
+    "dev": "bun run --filter @qore/web dev",
+    "server": "bun --watch apps/api/src/main.ts",
+    "start": "bun apps/api/src/main.ts",
+    "seed": "bun apps/api/src/seed.ts",
+    "build": "bun run check && bun run --filter @qore/web build",
+    "build:preview": "bun run --filter @qore/preview build",
+    "check": "bun run --filter '*' check",
+    "test": "bun run --filter @qore/api test",
+    "e2e": "bun run --filter @qore/e2e e2e",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  }
+}

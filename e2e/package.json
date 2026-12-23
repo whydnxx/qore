@@ -1,0 +1,17 @@
+{
+  "name": "@qore/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "check": "tsc",
+    "e2e": "bun test --parallel=3 --timeout 60000 --bail"
+  },
+  "devDependencies": {
+    "@qore/api": "workspace:*",
+    "@types/bun": "catalog:",
+    "playwright-core": "^1.66.1",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,38 @@
+# Runs QORE from its published image, so you don't need the source. Put this file in an empty folder and make .env once:
+#
+#   printf 'POSTGRES_PASSWORD=%s\nQORE_SECRET=%s\n' "$(openssl rand -hex 16)" "$(openssl rand -base64 32)" > .env
+#   docker compose up -d
+#
+# Then open http://localhost:8080. Any other setting, such as PUBLIC_URL, SMTP_URL or MAIL_FROM, also goes in .env.
+name: qore
+services:
+  qore:
+    # Set QORE_VERSION in .env, such as 0.1.0, to choose when you update.
+    image: ghcr.io/whydnxx/qore:${QORE_VERSION:-latest}
+    ports: ['${PORT:-8080}:8080']
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://qore:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/qore
+      QORE_SECRET: ${QORE_SECRET:?Set QORE_SECRET in .env}
+      PORT: 8080
+      FILES_DIR: /data/files
+    volumes: ['files:/data/files']
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: qore
+      # Read only when the database is first made.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: qore
+    volumes: ['db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U qore']
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  db:
+  files:

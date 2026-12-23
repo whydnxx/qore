@@ -1,0 +1,83 @@
+.auto-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px 40px;
+}
+.auto-suite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(80px, 1.4fr) 96px;
+  gap: 14px;
+  align-items: center;
+}
+.auto-meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.auto-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--pri-ink);
+}
+.auto-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  align-items: center;
+}
+.auto-row p,
+.auto-name {
+  overflow-wrap: anywhere;
+}
+.auto-test {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+  justify-items: start;
+}
+.auto-test details {
+  margin-top: 4px;
+}
+.auto-test summary {
+  cursor: pointer;
+  color: var(--mut);
+}
+.auto-test pre,
+.auto-message {
+  margin-top: 6px;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.auto-values {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.auto-picks {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 4px 12px;
+}
+@media (max-width: 820px) {
+  .auto-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auto-row,
+  .auto-test {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .auto-suite {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .auto-suite .auto-meter {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@qore/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "openapi": "bun openapi.ts",
+    "dev": "bun run openapi && zudoku dev",
+    "build": "bun run openapi && zudoku build"
+  },
+  "dependencies": {
+    "@qore/api": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "zudoku": "^0.95.1"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "license": "AGPL-3.0-only"
+}

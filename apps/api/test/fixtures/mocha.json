@@ -1,0 +1,106 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 2,
+    "pending": 1,
+    "failures": 1,
+    "start": "2026-12-22T22:25:30.618Z",
+    "end": "2026-12-22T22:25:30.621Z",
+    "duration": 3
+  },
+  "tests": [
+    {
+      "title": "SHOP-3 adds",
+      "fullTitle": "Cart SHOP-3 adds",
+      "file": "/work/m/a.test.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "fails",
+      "fullTitle": "Cart fails",
+      "file": "/work/m/a.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: 1 == 2\n    at Context.<anonymous> (m/a.test.js:1:90)\n    at process.processImmediate (node:internal/timers:484:21)",
+        "message": "1 == 2",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "1",
+        "expected": "2",
+        "operator": "==",
+        "diff": "simple"
+      }
+    },
+    {
+      "title": "todo",
+      "fullTitle": "Cart todo",
+      "file": "/work/m/a.test.js",
+      "currentRetry": 0,
+      "err": {}
+    },
+    {
+      "title": "wob",
+      "fullTitle": "Cart wob",
+      "file": "/work/m/a.test.js",
+      "duration": 0,
+      "currentRetry": 1,
+      "speed": "fast",
+      "err": {}
+    }
+  ],
+  "pending": [
+    {
+      "title": "todo",
+      "fullTitle": "Cart todo",
+      "file": "/work/m/a.test.js",
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "failures": [
+    {
+      "title": "fails",
+      "fullTitle": "Cart fails",
+      "file": "/work/m/a.test.js",
+      "duration": 0,
+      "currentRetry": 0,
+      "err": {
+        "stack": "AssertionError [ERR_ASSERTION]: 1 == 2\n    at Context.<anonymous> (m/a.test.js:1:90)\n    at process.processImmediate (node:internal/timers:484:21)",
+        "message": "1 == 2",
+        "generatedMessage": true,
+        "name": "AssertionError",
+        "code": "ERR_ASSERTION",
+        "actual": "1",
+        "expected": "2",
+        "operator": "==",
+        "diff": "simple"
+      }
+    }
+  ],
+  "passes": [
+    {
+      "title": "SHOP-3 adds",
+      "fullTitle": "Cart SHOP-3 adds",
+      "file": "/work/m/a.test.js",
+      "duration": 1,
+      "currentRetry": 0,
+      "speed": "fast",
+      "err": {}
+    },
+    {
+      "title": "wob",
+      "fullTitle": "Cart wob",
+      "file": "/work/m/a.test.js",
+      "duration": 0,
+      "currentRetry": 1,
+      "speed": "fast",
+      "err": {}
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+name: Bug report
+description: Something in QORE doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leave out passwords, tokens, `.env` values, customer names and private addresses.
+        **Found a security problem?** Don't describe it here. Follow `SECURITY.md` in this repository.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Also say what you expected instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a project
+        2. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Test cases and suites
+        - Plans and runs
+        - Defects
+        - Reports
+        - Automated tests and CI
+        - Integrations
+        - AI
+        - Files, notifications and email
+        - Sign-in, workspaces and roles
+        - API
+        - Installing or upgrading
+        - Other or not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: How QORE runs
+      options:
+        - Docker Compose
+        - Node, without Docker
+        - Someone else runs it, or not sure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Fill in what you know.
+      value: |
+        - QORE version or commit:
+        - Browser and device:
+        - Your role in the workspace:
+        - Node and Postgres versions, if you run it without Docker:
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: From `docker compose logs qore` or the browser console. Remove secrets first.
+      render: text

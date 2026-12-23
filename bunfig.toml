@@ -1,0 +1,3 @@
+[install]
+# Each package sees only what its own package.json lists, so a missing dependency fails here and not in production.
+linker = "isolated"

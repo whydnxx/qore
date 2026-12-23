@@ -1,0 +1,33 @@
+{
+  "name": "@qore/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./app": "./src/app.tsx",
+    "./api": "./src/api.ts",
+    "./app.css": "./src/app.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@qore/shared": "workspace:*",
+    "@tanstack/react-query": "^5.108.9",
+    "lucide-react": "^1.95.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "wouter": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

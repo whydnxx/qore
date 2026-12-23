@@ -1,0 +1,21 @@
+{
+  "name": "qore-reporter",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Sends Playwright and Cypress results to QORE while the tests run",
+  "type": "commonjs",
+  "exports": {
+    "./playwright": {
+      "types": "./playwright.d.ts",
+      "default": "./playwright.js"
+    },
+    "./cypress": {
+      "types": "./cypress.d.ts",
+      "default": "./cypress.js"
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/*.log
+.git
+.env
+.env.*
+.data
+apps/api/test

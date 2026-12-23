@@ -1,0 +1,160 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 2,
+    "pending": 1,
+    "failures": 1,
+    "start": "2026-12-22T22:25:30.936Z",
+    "end": "2026-12-22T22:25:30.941Z",
+    "duration": 5,
+    "testsRegistered": 4,
+    "passPercent": 66.66666666666666,
+    "pendingPercent": 25,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "8fb4ada7-bcf9-4cf6-a49b-93b732d88181",
+      "title": "",
+      "fullFile": "/work/m/a.test.js",
+      "file": "/m/a.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "d665aaef-0636-4201-ada6-478751aa0a95",
+          "title": "Cart",
+          "fullFile": "/work/m/a.test.js",
+          "file": "/m/a.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "SHOP-3 adds",
+              "fullTitle": "Cart SHOP-3 adds",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "e879cce2-cd0e-453a-9f4f-f26265d1eced",
+              "parentUUID": "d665aaef-0636-4201-ada6-478751aa0a95",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "fails",
+              "fullTitle": "Cart fails",
+              "timedOut": false,
+              "duration": 1,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {
+                "message": "AssertionError: 1 == 2",
+                "estack": "AssertionError [ERR_ASSERTION]: 1 == 2\n    at Context.<anonymous> (m/a.test.js:1:90)\n    at process.processImmediate (node:internal/timers:484:21)",
+                "diff": "- 1\n+ 2\n"
+              },
+              "uuid": "878ff2f7-0cc2-405c-9f17-834d3f3f6a0b",
+              "parentUUID": "d665aaef-0636-4201-ada6-478751aa0a95",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "todo",
+              "fullTitle": "Cart todo",
+              "timedOut": false,
+              "duration": 0,
+              "state": "pending",
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": true,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "be324936-91fc-4878-9991-595e99d94334",
+              "parentUUID": "d665aaef-0636-4201-ada6-478751aa0a95",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "wob",
+              "fullTitle": "Cart wob",
+              "timedOut": false,
+              "duration": 0,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "",
+              "err": {},
+              "uuid": "b6ebb4ef-ea8e-4df6-9f02-6135fd2f81ae",
+              "parentUUID": "d665aaef-0636-4201-ada6-478751aa0a95",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": ["e879cce2-cd0e-453a-9f4f-f26265d1eced", "b6ebb4ef-ea8e-4df6-9f02-6135fd2f81ae"],
+          "failures": ["878ff2f7-0cc2-405c-9f17-834d3f3f6a0b"],
+          "pending": ["be324936-91fc-4878-9991-595e99d94334"],
+          "skipped": [],
+          "duration": 1,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "12.0.3"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": true,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": false
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "quiet": "true",
+        "html": "false",
+        "code": "false"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@qore/api",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./test/*": "./test/*.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check": "tsc",
+    "test": "bun test --parallel=4 --timeout 20000"
+  },
+  "dependencies": {
+    "@qore/shared": "workspace:*",
+    "aws4fetch": "^1.0.20",
+    "fast-xml-parser": "^5.12.1",
+    "hono": "^5.0.5",
+    "nodemailer": "^11.1.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "catalog:",
+    "@types/bun": "catalog:",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "qore-reporter": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

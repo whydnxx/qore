@@ -1,0 +1,68 @@
+.updown {
+  position: relative;
+}
+.updown svg {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 8px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+  border-radius: 2px;
+}
+.bar-row {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  min-width: 4px;
+}
+.bar-row i {
+  border-radius: 2px;
+}
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+.report-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+@media print {
+  .side,
+  .topbar,
+  .head-actions,
+  .report-bar,
+  .toasts {
+    display: none !important;
+  }
+  html,
+  body,
+  #root,
+  .shell,
+  .main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+.shared {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 860px;
+  margin: auto;
+  padding: 32px 20px 64px;
+}

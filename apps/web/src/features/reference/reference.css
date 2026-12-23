@@ -1,0 +1,28 @@
+.api-op summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.api-op summary .tag {
+  width: 70px;
+  justify-content: center;
+}
+.api-op summary code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.api-op[open] summary {
+  margin-bottom: 14px;
+}
+.api-fields > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.api-fields dd {
+  overflow-wrap: anywhere;
+}

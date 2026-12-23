@@ -1,0 +1,224 @@
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.file {
+  display: flex;
+  align-items: center;
+  width: min(280px, 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--raised);
+}
+.file.bad {
+  border-color: var(--f);
+}
+.file > .thumb {
+  margin: 6px 0 6px 6px;
+}
+.file > .about {
+  padding: 0 10px;
+}
+.file .open {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  text-align: left;
+}
+.file .open:hover .name {
+  text-decoration: underline;
+}
+.file .about {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.file .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--panel);
+  color: var(--mut);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* As tall before the file loads as after, so nothing jumps. */
+.viewer .stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+}
+.viewer img,
+.viewer video {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: var(--r);
+}
+.viewer pre {
+  max-height: 60vh;
+  overflow: auto;
+}
+.add-files {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.add-files.over {
+  outline: 2px dashed var(--pri-ink);
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+.mention {
+  color: var(--pri-ink);
+  font-weight: 600;
+}
+.mention.me {
+  background: var(--tint);
+  border-radius: 4px;
+  padding: 0 3px;
+}
+.comment.target {
+  background: var(--tint);
+  border-radius: var(--r);
+  box-shadow: 0 0 0 8px var(--tint);
+}
+.mention-box {
+  position: relative;
+}
+.mention-list {
+  position: absolute;
+  z-index: 15;
+  inset: calc(100% + 4px) auto auto 0;
+  width: min(340px, 100%);
+  max-height: 280px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+.mention-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.mention-list > .on {
+  background: var(--tint);
+}
+.mention-list .about {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 1px 7px;
+  border-radius: 11px;
+  background: var(--badge);
+  color: var(--badge-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+.topbar .icon-btn.bell {
+  position: relative;
+}
+.bell .badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+.inbox {
+  display: flex;
+  flex-direction: column;
+}
+.inbox > li {
+  display: flex;
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+}
+.inbox > li > a {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  padding: 12px 4px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.inbox > li:hover {
+  background: var(--panel);
+}
+.inbox .icon-btn {
+  margin-top: 8px;
+}
+.inbox .said {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.inbox .excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--mut);
+}
+.inbox .unread .subject {
+  font-weight: 600;
+}
+.inbox .unread > .icon-btn {
+  color: var(--pri-ink);
+}
+.choices {
+  max-width: 720px;
+}
+.choices td {
+  width: 80px;
+  text-align: center;
+}
+.choices thead th + th {
+  text-align: center;
+}
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.col[hidden] {
+  display: none;
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QORE preview</title>
+    <meta
+      name="claude:search"
+      content="A working preview of QORE, a test management app with a sample team's data. People browse and edit test cases, plans, runs and defects, record results and see the report change. Deep teal navigation, white work area, bars that drop below the line when a test fails. Similar to Qase or TestRail."
+    />
+  </head>
+  <body>
+    <div id="root">
+      <div
+        style="
+          font:
+            16px/1.5 system-ui,
+            sans-serif;
+          padding: 40px 24px;
+          max-width: 420px;
+        "
+      >
+        <strong>Opening QORE</strong>
+        <p id="step" style="margin: 6px 0 14px">Loading the app</p>
+        <progress id="bar" max="100" value="2" style="width: 100%"></progress>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

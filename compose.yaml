@@ -1,0 +1,42 @@
+# Runs QORE and its database. Set POSTGRES_PASSWORD and QORE_SECRET in .env first: see README.md.
+services:
+  qore:
+    build: .
+    ports: ['${PORT:-8080}:8080']
+    environment:
+      DATABASE_URL: postgres://qore:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/qore
+      QORE_SECRET: ${QORE_SECRET:?Set QORE_SECRET in .env}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      TRUST_PROXY: ${TRUST_PROXY:-}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-true}
+      SOURCE_URL: ${SOURCE_URL:-}
+      OUTBOUND_ALLOW: ${OUTBOUND_ALLOW:-}
+      FILES_DIR: /data/files
+      FILES_MAX_MB: ${FILES_MAX_MB:-25}
+      FILES_TOTAL_MB: ${FILES_TOTAL_MB:-5000}
+      S3_BUCKET: ${S3_BUCKET:-}
+      S3_REGION: ${S3_REGION:-us-east-1}
+      S3_ENDPOINT: ${S3_ENDPOINT:-}
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:-}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:-}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-QORE <qore@example.com>}
+    volumes: ['files:/data/files']
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: qore
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: qore
+    volumes: ['db:/var/lib/postgresql/data']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U qore']
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  db:
+  files:

@@ -1,0 +1,29 @@
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+apps/docs/openapi.json
+*.tgz
+
+# Secrets. Only the example is shared
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Attachments and database backups
+.data/
+*.dump
+*.sql.gz
+
+# Logs
+*.log
+
+# This computer only
+.DS_Store
+.idea/
+.vscode/
+*.swp
+compose.override.yaml
+.claude/settings.local.json

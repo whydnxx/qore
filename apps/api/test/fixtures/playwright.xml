@@ -1,0 +1,130 @@
+<testsuites id="" name="" tests="10" failures="2" skipped="2" errors="0" time="1.608439">
+<testsuite name="a.spec.ts" timestamp="2026-12-22T22:25:28.716Z" hostname="chromium" tests="5" failures="1" skipped="1" time="0.03" errors="0">
+<testcase name="Checkout › SHOP-1 pays" classname="a.spec.ts" time="0.001">
+</testcase>
+<testcase name="Checkout › declines" classname="a.spec.ts" time="0.013">
+<properties>
+<property name="qore" value="SHOP-2">
+</property>
+</properties>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [chromium] › a.spec.ts:4:3 › Checkout › declines @smoke ──────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('Checkout', () => {
+      3 |   test('SHOP-1 pays', () => {});
+    > 4 |   test('declines', { annotation: { type: 'qore', description: 'SHOP-2' }, tag: '@smoke' }, () => { expect(1).toBe(2); });
+        |                                                                                                              ^
+      5 |   test('wobbles', ({}, i) => { expect(i.retry).toBe(1); });
+      6 |   test.skip('later', () => {});
+      7 |   test('known bug', () => { test.fail(); expect(1).toBe(2); });
+        at /work/t/a.spec.ts:4:110
+
+    Error Context: ../test-results/a-Checkout-declines-chromium/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('Checkout', () => {
+      3 |   test('SHOP-1 pays', () => {});
+    > 4 |   test('declines', { annotation: { type: 'qore', description: 'SHOP-2' }, tag: '@smoke' }, () => { expect(1).toBe(2); });
+        |                                                                                                              ^
+      5 |   test('wobbles', ({}, i) => { expect(i.retry).toBe(1); });
+      6 |   test.skip('later', () => {});
+      7 |   test('known bug', () => { test.fail(); expect(1).toBe(2); });
+        at /work/t/a.spec.ts:4:110
+
+    Error Context: ../test-results/a-Checkout-declines-chromium-retry1/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="Checkout › wobbles" classname="a.spec.ts" time="0.011">
+</testcase>
+<testcase name="Checkout › later" classname="a.spec.ts">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Checkout › known bug" classname="a.spec.ts" time="0.005">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="a.spec.ts" timestamp="2026-12-22T22:25:28.716Z" hostname="firefox" tests="5" failures="1" skipped="1" time="0.029" errors="0">
+<testcase name="Checkout › SHOP-1 pays" classname="a.spec.ts" time="0.001">
+</testcase>
+<testcase name="Checkout › declines" classname="a.spec.ts" time="0.012">
+<properties>
+<property name="qore" value="SHOP-2">
+</property>
+</properties>
+<failure message="expect(received).toBe(expected) // Object.is equality" type="expect.toBe">
+<![CDATA[  [firefox] › a.spec.ts:4:3 › Checkout › declines @smoke ───────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('Checkout', () => {
+      3 |   test('SHOP-1 pays', () => {});
+    > 4 |   test('declines', { annotation: { type: 'qore', description: 'SHOP-2' }, tag: '@smoke' }, () => { expect(1).toBe(2); });
+        |                                                                                                              ^
+      5 |   test('wobbles', ({}, i) => { expect(i.retry).toBe(1); });
+      6 |   test.skip('later', () => {});
+      7 |   test('known bug', () => { test.fail(); expect(1).toBe(2); });
+        at /work/t/a.spec.ts:4:110
+
+    Error Context: ../test-results/a-Checkout-declines-firefox/error-context.md
+
+    Retry #1 ───────────────────────────────────────────────────────────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 1
+
+      2 | test.describe('Checkout', () => {
+      3 |   test('SHOP-1 pays', () => {});
+    > 4 |   test('declines', { annotation: { type: 'qore', description: 'SHOP-2' }, tag: '@smoke' }, () => { expect(1).toBe(2); });
+        |                                                                                                              ^
+      5 |   test('wobbles', ({}, i) => { expect(i.retry).toBe(1); });
+      6 |   test.skip('later', () => {});
+      7 |   test('known bug', () => { test.fail(); expect(1).toBe(2); });
+        at /work/t/a.spec.ts:4:110
+
+    Error Context: ../test-results/a-Checkout-declines-firefox-retry1/error-context.md
+]]>
+</failure>
+</testcase>
+<testcase name="Checkout › wobbles" classname="a.spec.ts" time="0.012">
+</testcase>
+<testcase name="Checkout › later" classname="a.spec.ts">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Checkout › known bug" classname="a.spec.ts" time="0.004">
+<properties>
+<property name="fail" value="">
+</property>
+</properties>
+</testcase>
+</testsuite>
+</testsuites>

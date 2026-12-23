@@ -1,0 +1,49 @@
+name: Docs
+on:
+  push:
+    branches: [main]
+    paths: &paths ['apps/docs/**', 'apps/api/src/**', 'packages/shared/**', 'bun.lock', '.github/workflows/docs.yml']
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The date on each page comes from git history.
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - run: bun ci
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+      - run: bun run --filter @qore/docs build
+        env:
+          ZUDOKU_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          ZUDOKU_PUBLIC_ORIGIN: ${{ steps.pages.outputs.origin }}
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/dist${{ steps.pages.outputs.base_path }}
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
