@@ -1,5 +1,11 @@
 # QORE by WYCA
 
+[![CI](https://github.com/whydnxx/qore/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/whydnxx/qore/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/v/tag/whydnxx/qore?label=version&sort=semver)](https://github.com/whydnxx/qore/tags)
+[![Docker image](https://img.shields.io/badge/image-ghcr.io-2496ed?logo=docker&logoColor=white)](https://github.com/whydnxx/qore/pkgs/container/qore)
+[![Documentation](https://github.com/whydnxx/qore/actions/workflows/docs.yml/badge.svg?branch=main)](https://whydnxx.github.io/qore/)
+[![Licence: AGPL-3.0](https://img.shields.io/badge/licence-AGPL--3.0-0b5d66)](LICENSE)
+
 A test management platform: test cases and suites, plans, runs, results, defects and live reports, for many
 workspaces on one server.
 
