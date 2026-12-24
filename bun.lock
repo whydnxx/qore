@@ -10,7 +10,7 @@
     },
     "apps/api": {
       "name": "@qore/api",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@qore/shared": "workspace:*",
         "aws4fetch": "^1.0.20",
@@ -40,7 +40,7 @@
     },
     "apps/preview": {
       "name": "@qore/preview",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@electric-sql/pglite": "catalog:",
         "@qore/api": "workspace:*",
@@ -60,7 +60,7 @@
     },
     "apps/web": {
       "name": "@qore/web",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "dependencies": {
         "@fontsource-variable/geologica": "^5.3.1",
         "@qore/shared": "workspace:*",
@@ -80,7 +80,7 @@
     },
     "e2e": {
       "name": "@qore/e2e",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "devDependencies": {
         "@qore/api": "workspace:*",
         "@types/bun": "catalog:",
@@ -90,11 +90,11 @@
     },
     "packages/reporter": {
       "name": "qore-reporter",
-      "version": "0.1.0",
+      "version": "0.2.0",
     },
     "packages/shared": {
       "name": "@qore/shared",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "devDependencies": {
         "typescript": "catalog:",
       },
