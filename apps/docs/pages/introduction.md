@@ -3,11 +3,11 @@ title: Introduction
 ---
 
 QORE is a test management platform. It keeps test cases and suites, plans, runs, results, defects and live reports, for
-many workspaces on one server. You run it yourself: it is one Node process and one Postgres database.
+many workspaces on one server. You run it yourself: it is one Bun process and one Postgres database.
 
 ## Start here
 
-- [Install QORE](./install.md) with Docker, or with Node and Postgres.
+- [Install QORE](./install.md) with Docker, or with Bun and Postgres.
 - [Run your first test](./first-run.md), from a new workspace to a finished run.
 - [Send automated results](./automation.md) from Playwright, Cypress, Mocha or anything that writes JUnit XML.
 
