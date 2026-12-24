@@ -37,6 +37,9 @@ describe('services', () => {
     ['claude', {}, claudeSays, 'https://api.anthropic.com/v1/messages'],
     ['openai', {}, openaiSays, 'https://api.openai.com/v1/responses'],
     ['gemini', {}, geminiSays, 'https://generativelanguage.googleapis.com/v1beta/interactions'],
+    ['deepseek', {}, chatSays, 'https://api.deepseek.com/chat/completions'],
+    ['qwen', url, chatSays, 'https://ai.example.com/v1/chat/completions'],
+    ['openrouter', {}, chatSays, 'https://openrouter.ai/api/v1/chat/completions'],
     ['openai_compatible', url, chatSays, 'https://ai.example.com/v1/chat/completions'],
   ] as const)('%s: same question, same answer, same count', async (kind, config, says, address) => {
     net.reply = () => says('{"ok":true}');
@@ -48,7 +51,7 @@ describe('services', () => {
     expect(Object.values(net.calls[0].headers).join()).toContain('secret-key');
     expect(address).not.toContain('secret');
     expect(net.calls[0].body).toMatchObject({ model: 'm-1', stream: true });
-    expect(JSON.stringify(net.calls[0].body)).toContain('"additionalProperties":false');
+    expect(JSON.stringify(net.calls[0].body).replaceAll('\\', '')).toContain('"additionalProperties":false');
   });
   test('ask OpenAI and Google not to keep the text', async () => {
     for (const [kind, says] of [
@@ -72,6 +75,7 @@ describe('services', () => {
       ],
       ['gemini', () => geminiSays('{', 'incomplete'), /too long/],
       ['openai_compatible', () => chatSays('{', 'length'), /too long/],
+      ['deepseek', () => chatSays('{', 'insufficient_system_resource'), /Try again/],
     ] as const;
     for (const [kind, reply, says] of cases) {
       net.reply = reply;
@@ -110,6 +114,34 @@ describe('services', () => {
       a = await providerOf(c).ask(env, c, ask);
     expect(readAnswer(shape, a)).toEqual({ ok: true });
     expect(net.calls[1].body.messages[0].content).toContain('JSON Schema');
+  });
+  test('DeepSeek is asked for JSON without a schema, which it does not take', async () => {
+    net.reply = () => chatSays('{"ok":true}');
+    await providerOf(conn('deepseek')).ask(env, conn('deepseek'), ask);
+    expect(net.calls[0].body.response_format).toEqual({ type: 'json_object' });
+    expect(net.calls[0].body.messages[0].content).toContain('JSON Schema');
+  });
+  test('an older Qwen model is asked again without the schema option, and still counted', async () => {
+    net.reply = (c) => (c.body.response_format ? json({ error: { message: 'no' } }, 400) : chatSays('{"ok":true}'));
+    const c = conn('qwen', url);
+    await providerOf(c).ask(env, c, ask);
+    expect(net.calls[1].body.stream_options).toEqual({ include_usage: true });
+    net.reply = () => json({ data: [{ id: 'qwen4-max' }, { id: 'text-embedding-v4' }, { id: 'wan3-t2v' }] });
+    expect(await providerOf(c).models(env, c)).toEqual([{ id: 'qwen4-max', label: 'qwen4-max' }]);
+  });
+  test('OpenRouter: a wrong key is noticed although its list is public, and a flagged text is not a wrong key', async () => {
+    const c = conn('openrouter'),
+      p = providerOf(c);
+    let key = 401;
+    net.reply = ({ url }) =>
+      url.endsWith('/key')
+        ? json({ error: { message: 'User not found.' } }, key)
+        : json({ data: [{ id: 'a/b', name: 'A: B' }, { id: 'a/b:batch' }] });
+    await expect(p.models(env, c)).rejects.toMatchObject({ refused: true });
+    key = 200;
+    expect(await p.models(env, c)).toEqual([{ id: 'a/b', label: 'A: B' }]);
+    net.reply = () => json({ error: { message: 'flagged' } }, 403);
+    await expect(p.ask(env, c, ask)).rejects.toMatchObject({ refused: false, status: 403 });
   });
   test('one long line does not hold up the server, and is refused', async () => {
     const piece = new TextEncoder().encode('x'.repeat(512));

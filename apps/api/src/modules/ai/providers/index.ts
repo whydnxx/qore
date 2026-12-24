@@ -3,10 +3,21 @@ import type { ConnectionType, OpenConnection } from '../../../kernel.ts';
 import { AiError, type Answer, type Provider } from './base.ts';
 import { claude } from './claude.ts';
 import { compatible } from './compatible.ts';
+import { deepseek } from './deepseek.ts';
 import { gemini } from './gemini.ts';
 import { openai } from './openai.ts';
+import { openrouter } from './openrouter.ts';
+import { qwen } from './qwen.ts';
 
-const providers: Record<string, Provider> = { claude, openai, gemini, openai_compatible: compatible };
+const providers: Record<string, Provider> = {
+  claude,
+  openai,
+  gemini,
+  deepseek,
+  qwen,
+  openrouter,
+  openai_compatible: compatible,
+};
 export const providerOf = (conn: OpenConnection): Provider => {
   const p = providers[conn.kind];
   if (!p) throw new AiError('That connection is not an AI service.');
@@ -86,16 +97,49 @@ export const connections: ConnectionType[] = [
     test,
   },
   {
-    kind: 'openai_compatible',
+    kind: 'deepseek',
     group: 'ai',
-    label: 'Another service',
-    about: "Anything that accepts OpenAI's chat format, such as Ollama, OpenRouter, Mistral or a company gateway.",
+    label: 'DeepSeek',
+    about: 'Models from DeepSeek, billed to your own DeepSeek account.',
+    fields: [key('sk-…', 'Make one on the DeepSeek platform site, under API keys.')],
+    test,
+  },
+  {
+    kind: 'qwen',
+    group: 'ai',
+    label: 'Qwen',
+    about: 'Models from Alibaba, billed to your own Alibaba Cloud account.',
     fields: [
       {
         name: 'url',
         label: 'Address',
         type: 'url',
-        placeholder: 'https://openrouter.ai/api/v1',
+        value: 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
+        hint: 'This one is for Singapore. A key works only in its own region, so for another, copy the OpenAI-compatible address from Model Studio.',
+      },
+      key('sk-…', 'Make one in Alibaba Cloud Model Studio, under API keys.'),
+    ],
+    test,
+  },
+  {
+    kind: 'openrouter',
+    group: 'ai',
+    label: 'OpenRouter',
+    about: 'Models from many companies, including DeepSeek and Qwen, through one OpenRouter account.',
+    fields: [key('sk-or-…', 'Make one on the OpenRouter site, under Keys.')],
+    test,
+  },
+  {
+    kind: 'openai_compatible',
+    group: 'ai',
+    label: 'Another service',
+    about: "Anything that accepts OpenAI's chat format, such as Ollama, Mistral or a company gateway.",
+    fields: [
+      {
+        name: 'url',
+        label: 'Address',
+        type: 'url',
+        placeholder: 'https://api.mistral.ai/v1',
         hint: 'The part before /chat/completions. It usually ends in /v1.',
       },
       { name: 'apiKey', label: 'API key', type: 'secret', optional: true, hint: 'Leave it empty if there is none.' },

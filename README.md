@@ -71,8 +71,8 @@ Set `TEST_DATABASE_URL` to run the server tests on a real Postgres. Set `CHROME_
 
 ## AI
 
-Each workspace connects its own AI service in Settings, AI: Claude, OpenAI, Gemini, or anything that accepts OpenAI's chat
-format, such as Ollama, OpenRouter or a company gateway. QORE then drafts and improves test cases, finds gaps and
+Each workspace connects its own AI service in Settings, AI: Claude, OpenAI, Gemini, DeepSeek, Qwen, OpenRouter, or anything that
+accepts OpenAI's chat format, such as Ollama, Mistral or a company gateway. QORE then drafts and improves test cases, finds gaps and
 duplicates, explains failures and summarises runs. A person reviews every answer before it is saved.
 
 Text goes only to the chosen service, and only when someone asks. Check that service's own terms for how long it keeps
